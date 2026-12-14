@@ -1,5 +1,8 @@
 # Fluid Glass Component
 
+[![npm version](https://img.shields.io/npm/v/fluid-glass-component)](https://www.npmjs.com/package/fluid-glass-component)
+[![npm monthly downloads](https://img.shields.io/npm/dm/fluid-glass-component)](https://www.npmjs.com/package/fluid-glass-component)
+
 React 19 controls and layout primitives for translucent interfaces. Use CSS for glass over live page content, or supply an image or canvas for WebGL refraction. The library ships TypeScript declarations, ES modules, CommonJS and one shared stylesheet.
 
 [View fluid-glass-component on npm](https://www.npmjs.com/package/fluid-glass-component)
