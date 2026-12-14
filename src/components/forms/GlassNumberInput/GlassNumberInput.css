@@ -1,0 +1,10 @@
+.fg-number__input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.fg-number__adornment {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+}

@@ -1,0 +1,12 @@
+.fg-range-slider .fg-range-slider__fill {
+  left: auto;
+  bottom: auto;
+}
+
+.fg-range-slider__thumb-pos--active {
+  z-index: 6;
+}
+
+.fg-range-slider .fg-slider__thumb::after {
+  box-shadow: none;
+}

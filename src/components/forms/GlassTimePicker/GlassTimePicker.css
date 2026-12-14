@@ -1,0 +1,74 @@
+.fg-time__popover {
+  width: 100%;
+  min-width: min(224px, calc(100vw - 24px));
+}
+
+.fg-time__columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.fg-time__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(15, 20, 30, 0.28);
+}
+
+.fg-time__col-head {
+  padding: 4px 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.fg-time__options {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 174px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  scrollbar-gutter: stable both-edges;
+}
+
+.fg-time__cell {
+  appearance: none;
+  flex: 0 0 auto;
+  min-height: 30px;
+  border: 1px solid transparent;
+  padding: 4px 2px;
+  border-radius: 8px;
+  text-align: center;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.fg-time__cell:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.fg-time__cell[aria-pressed='true'] {
+  background: rgba(59, 130, 246, 0.55);
+  border-color: rgba(147, 197, 253, 0.7);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.fg-time__cell:focus-visible {
+  outline: 2px solid #bfdbfe;
+  outline-offset: -2px;
+}

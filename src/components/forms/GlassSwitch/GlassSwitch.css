@@ -1,0 +1,123 @@
+.fg-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    'Inter', system-ui, sans-serif;
+  user-select: none;
+}
+
+.fg-switch--disabled {
+  opacity: 0.5;
+}
+
+.fg-switch--label-start {
+  justify-content: space-between;
+}
+
+.fg-switch__btn {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 9999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fg-switch__btn:disabled {
+  cursor: not-allowed;
+}
+
+.fg-switch__btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 3px;
+}
+
+.fg-switch__track {
+  --fg-switch-track-border: 1px;
+  border: var(--fg-switch-track-border) solid rgba(255, 255, 255, 0.28);
+  /* Center the thumb on the track's rounded end, accounting for the border. */
+  padding-inline: calc((var(--fg-switch-h) - var(--fg-switch-thumb)) / 2 - var(--fg-switch-track-border));
+  transition:
+    border-color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.fg-switch__track--checked {
+  border-color: rgba(147, 197, 253, 0.85);
+  box-shadow:
+    inset 0 0 14px rgba(125, 211, 252, 0.26),
+    0 6px 16px -4px rgba(37, 99, 235, 0.44);
+}
+
+.fg-switch--sm {
+  --fg-switch-w: 40px;
+  --fg-switch-h: 24px;
+  --fg-switch-thumb: 18px;
+}
+
+.fg-switch--md {
+  --fg-switch-w: 50px;
+  --fg-switch-h: 30px;
+  --fg-switch-thumb: 24px;
+}
+
+.fg-switch--lg {
+  --fg-switch-w: 60px;
+  --fg-switch-h: 36px;
+  --fg-switch-thumb: 30px;
+}
+
+.fg-switch__track {
+  width: var(--fg-switch-w);
+  height: var(--fg-switch-h);
+}
+
+.fg-switch__track .fg-surface__content {
+  align-items: center;
+}
+
+.fg-switch__thumb-wrap {
+  display: inline-flex;
+  transform: translateX(0);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fg-switch__track--checked .fg-switch__thumb-wrap {
+  transform: translateX(calc(var(--fg-switch-w) - var(--fg-switch-h)));
+}
+
+.fg-switch__track--checked:dir(rtl) .fg-switch__thumb-wrap {
+  transform: translateX(calc(var(--fg-switch-h) - var(--fg-switch-w)));
+}
+
+.fg-switch__thumb {
+  width: var(--fg-switch-thumb);
+  height: var(--fg-switch-thumb);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  color: #ffffff;
+}
+
+.fg-switch__thumb .fg-surface__content {
+  align-items: center;
+  justify-content: center;
+}
+
+.fg-switch .fg-choice__text {
+  cursor: pointer;
+}
+
+.fg-switch--disabled .fg-choice__text {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-switch__track,
+  .fg-switch__thumb-wrap {
+    transition: none;
+  }
+}

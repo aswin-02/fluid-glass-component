@@ -1,0 +1,64 @@
+.fg-rating {
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  outline: none;
+}
+
+.fg-rating .fg-surface__content {
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+}
+
+.fg-rating:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.fg-rating__star {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.fg-rating[aria-disabled='true'] .fg-rating__star,
+.fg-rating[aria-readonly='true'] .fg-rating__star {
+  cursor: default;
+}
+
+.fg-rating:not([aria-disabled='true']):not([aria-readonly='true']) .fg-rating__star:hover {
+  transform: scale(1.14);
+}
+
+.fg-rating__star-empty {
+  display: inline-flex;
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.fg-rating__star-fill {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  pointer-events: none;
+  color: #fbbf24;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));
+}
+
+.fg-rating--sm .fg-rating__star svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fg-rating--md .fg-rating__star svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fg-rating--lg .fg-rating__star svg {
+  width: 26px;
+  height: 26px;
+}

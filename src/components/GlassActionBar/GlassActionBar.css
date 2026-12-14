@@ -1,0 +1,21 @@
+.fg-action-bar {
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+}
+
+.fg-action-bar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fg-action-bar__group--center {
+  margin-inline: 4px;
+}
+
+.fg-action-bar--fixed {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+}

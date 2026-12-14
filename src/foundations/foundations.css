@@ -1,0 +1,311 @@
+/* Base Fluid Glass surface primitive */
+.fg-surface {
+  --fg-radius: 20px;
+  --fg-blur: 14px;
+  --fg-specular: 0.1;
+  --fg-pointer-x: 50%;
+  --fg-pointer-y: 50%;
+  --fg-pointer-active: 0;
+  --fg-tint: rgba(255, 255, 255, 0.12);
+  --fg-text: #ffffff;
+
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  border-radius: var(--fg-radius);
+  color: var(--fg-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    'Inter', system-ui, sans-serif;
+  isolation: isolate;
+  transform: translateZ(0) scale(var(--fg-scale-x, 1), var(--fg-scale-y, 1));
+  transition:
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.fg-surface--clear {
+  --fg-tint: rgba(255, 255, 255, 0.06);
+}
+
+.fg-surface--frosted {
+  --fg-tint: rgba(255, 255, 255, 0.18);
+}
+
+.fg-surface--tinted {
+  --fg-tint: rgba(56, 143, 255, 0.26);
+}
+
+.fg-surface--dark {
+  --fg-tint: rgba(15, 20, 30, 0.42);
+}
+
+/* Elevation presets */
+.fg-elevation--none {
+  box-shadow: none;
+}
+
+.fg-elevation--sm {
+  box-shadow:
+    0 4px 14px -4px rgba(0, 0, 0, 0.28),
+    0 1px 4px -1px rgba(0, 0, 0, 0.18);
+}
+
+.fg-elevation--md {
+  box-shadow:
+    0 10px 28px -8px rgba(0, 0, 0, 0.38),
+    0 2px 8px -2px rgba(0, 0, 0, 0.22);
+}
+
+.fg-elevation--lg {
+  box-shadow:
+    0 18px 44px -10px rgba(0, 0, 0, 0.48),
+    0 4px 14px -2px rgba(0, 0, 0, 0.24);
+}
+
+.fg-elevation--floating {
+  box-shadow:
+    0 28px 64px -14px rgba(0, 0, 0, 0.58),
+    0 8px 22px -4px rgba(0, 0, 0, 0.3);
+}
+
+/* WebGL optical canvas layer */
+.fg-surface__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* CSS backdrop-filter fallback */
+.fg-surface__css-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--fg-tint);
+  -webkit-backdrop-filter: blur(var(--fg-blur)) saturate(185%) contrast(1.06) brightness(1.06);
+  backdrop-filter: blur(var(--fg-blur)) saturate(185%) contrast(1.06) brightness(1.06);
+}
+
+/* Content wrapper inheriting flex layout properties cleanly */
+.fg-surface__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  gap: inherit;
+  width: 100%;
+  height: 100%;
+}
+
+/* GlassHighlight: dynamic rim, caustics, and pointer sheen */
+.fg-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fg-highlight__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, calc(0.58 * var(--fg-specular, 0.1))),
+    inset 0 -1px 1.25px rgba(255, 255, 255, calc(0.28 * var(--fg-specular, 0.1))),
+    inset 1px 0 1px rgba(255, 255, 255, calc(0.18 * var(--fg-specular, 0.1))),
+    inset -1px 0 1px rgba(255, 255, 255, calc(0.18 * var(--fg-specular, 0.1)));
+}
+
+.fg-highlight__caustic {
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(0.26 * var(--fg-specular, 0.1))) 0%,
+    rgba(255, 255, 255, calc(0.05 * var(--fg-specular, 0.1))) 38%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, calc(0.14 * var(--fg-specular, 0.1))) 100%
+  );
+  opacity: 0.75;
+}
+
+.fg-highlight__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    140px circle at var(--fg-pointer-x, 50%) var(--fg-pointer-y, 50%),
+    rgba(255, 255, 255, calc(0.32 * var(--fg-specular, 0.1))),
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 74%
+  );
+  opacity: var(--fg-pointer-active, 0);
+  transition: opacity 220ms ease;
+}
+
+/* GlassLens */
+.fg-lens {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* GlassPanel slots */
+.fg-panel__header,
+.fg-panel__body,
+.fg-panel__footer {
+  width: 100%;
+}
+
+.fg-panel__body {
+  display: flex;
+  flex-direction: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  gap: inherit;
+}
+
+/* GlassDivider */
+.fg-divider {
+  border: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.fg-divider--horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.fg-divider--vertical {
+  width: 1px;
+  align-self: stretch;
+  min-height: 20px;
+}
+
+.fg-divider--subtle.fg-divider--horizontal {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18) 20%,
+    rgba(255, 255, 255, 0.18) 80%,
+    transparent
+  );
+}
+
+.fg-divider--subtle.fg-divider--vertical {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.18) 20%,
+    rgba(255, 255, 255, 0.18) 80%,
+    transparent
+  );
+}
+
+.fg-divider--luminous.fg-divider--horizontal {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent
+  );
+}
+
+.fg-divider--luminous.fg-divider--vertical {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent
+  );
+}
+
+.fg-divider--etched.fg-divider--horizontal {
+  height: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+.fg-divider--etched.fg-divider--vertical {
+  width: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+/* GlassOverlay */
+.fg-overlay {
+  --fg-overlay-duration: 240ms;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--fg-overlay-duration) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fg-overlay[data-state='open'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fg-overlay__content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  transition:
+    transform calc(var(--fg-overlay-duration) * 1.15) cubic-bezier(0.22, 1.22, 0.36, 1),
+    opacity var(--fg-overlay-duration) ease-out;
+}
+
+.fg-overlay[data-state='open'] .fg-overlay__content {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.fg-overlay[data-state='open'] .fg-overlay__content > * {
+  pointer-events: auto;
+}
+
+.fg-overlay[data-state='closed'] .fg-overlay__content {
+  transition:
+    transform var(--fg-overlay-duration) cubic-bezier(0.4, 0, 0.8, 1),
+    opacity calc(var(--fg-overlay-duration) * 0.85) ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-surface,
+  .fg-highlight__sheen,
+  .fg-overlay,
+  .fg-overlay__content {
+    transition: none;
+    animation: none;
+  }
+}

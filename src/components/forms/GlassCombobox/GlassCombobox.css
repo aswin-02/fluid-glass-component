@@ -1,0 +1,7 @@
+.fg-combobox__toggle {
+  background: transparent;
+}
+
+.fg-combobox__toggle:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}

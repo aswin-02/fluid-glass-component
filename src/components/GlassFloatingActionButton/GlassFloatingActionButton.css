@@ -1,0 +1,52 @@
+.fg-fab {
+  padding: 0;
+  box-shadow:
+    0 24px 52px -12px rgba(0, 0, 0, 0.56),
+    0 8px 20px -4px rgba(0, 0, 0, 0.32);
+}
+
+.fg-fab--sm {
+  width: 44px;
+  height: 44px;
+}
+
+.fg-fab--md {
+  width: 56px;
+  height: 56px;
+}
+
+.fg-fab--lg {
+  width: 64px;
+  height: 64px;
+}
+
+.fg-fab--extended.fg-fab--sm {
+  width: auto;
+  height: 44px;
+  padding: 0 18px;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.fg-fab--extended.fg-fab--md {
+  width: auto;
+  height: 54px;
+  padding: 0 22px;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fg-fab--extended.fg-fab--lg {
+  width: auto;
+  height: 62px;
+  padding: 0 28px;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.fg-fab--fixed {
+  position: fixed;
+  z-index: 900;
+}

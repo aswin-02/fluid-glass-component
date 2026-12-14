@@ -1,0 +1,392 @@
+.fg-field {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    'Inter', system-ui, sans-serif;
+}
+
+.fg-field--full {
+  display: flex;
+  width: 100%;
+}
+
+.fg-field--disabled {
+  opacity: 0.52;
+}
+
+.fg-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.fg-field__required {
+  color: #fda4af;
+}
+
+.fg-field__helper {
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.fg-field__error {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #fda4af;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Shared glass input/trigger shell */
+.fg-input-shell {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition:
+    border-color 180ms ease,
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.fg-input-shell .fg-surface__content {
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.fg-input-shell--sm .fg-surface__content {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.fg-input-shell--md .fg-surface__content {
+  min-height: 42px;
+  padding: 0 13px;
+  font-size: 14px;
+}
+
+.fg-input-shell--lg .fg-surface__content {
+  min-height: 50px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+.fg-input-shell:focus-within:not([data-disabled='true']) {
+  border-color: rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.2),
+    0 12px 30px -8px rgba(0, 0, 0, 0.45);
+}
+
+.fg-field[data-invalid='true'] .fg-input-shell {
+  border-color: rgba(253, 164, 175, 0.75);
+}
+
+.fg-select-root {
+  position: relative;
+  width: 100%;
+}
+
+.fg-select__trigger {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.fg-select__trigger:disabled {
+  cursor: not-allowed;
+}
+
+.fg-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fg-select__placeholder {
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.fg-choice-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    'Inter', system-ui, sans-serif;
+}
+
+.fg-choice-wrap--disabled {
+  opacity: 0.5;
+}
+
+.fg-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.fg-choice-wrap--disabled .fg-choice {
+  cursor: not-allowed;
+}
+
+.fg-sr-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fg-choice__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fg-choice__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.fg-choice-wrap--sm .fg-choice__label {
+  font-size: 13px;
+}
+
+.fg-choice-wrap--lg .fg-choice__label {
+  font-size: 15px;
+}
+
+.fg-choice__desc {
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.fg-native-input,
+.fg-native-textarea {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  outline: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  line-height: 1.4;
+}
+
+.fg-native-input::placeholder,
+.fg-native-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.fg-native-input:disabled,
+.fg-native-textarea:disabled {
+  cursor: not-allowed;
+}
+
+.fg-native-input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.fg-field-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.fg-field-btn {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    transform 140ms ease;
+}
+
+.fg-field-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.fg-field-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.fg-field-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.88);
+  outline-offset: 2px;
+}
+
+.fg-field-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Shared floating popover / listbox panel */
+.fg-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  min-width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+}
+
+.fg-popup__list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fg-popup__option {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.fg-popup__option:hover:not([aria-disabled='true']),
+.fg-popup__option[data-highlighted='true']:not([aria-disabled='true']) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.fg-popup__option[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.22);
+  font-weight: 600;
+}
+
+.fg-popup__option[aria-disabled='true'] {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.fg-popup__empty {
+  padding: 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+}
+
+.fg-popup__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fg-popup__action {
+  appearance: none;
+  border: 0;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fg-popup__action:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.fg-popup__action--primary {
+  background: rgba(59, 130, 246, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.5);
+}
+
+.fg-popup__action--primary:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.75);
+}
+
+.fg-popup__action:focus-visible {
+  outline: 2px solid #bfdbfe;
+  outline-offset: 2px;
+}
+
+.fg-popup__action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-input-shell,
+  .fg-field-btn,
+  .fg-popup__option {
+    transition: none;
+  }
+}

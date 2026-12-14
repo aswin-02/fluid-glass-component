@@ -1,0 +1,195 @@
+.fg-split-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fg-split-btn__shell {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.fg-split-btn__shell--sm {
+  height: 34px;
+  font-size: 13px;
+}
+
+.fg-split-btn__shell--md {
+  height: 44px;
+  font-size: 15px;
+}
+
+.fg-split-btn__shell--lg {
+  height: 54px;
+  font-size: 17px;
+}
+
+.fg-split-btn__primary,
+.fg-split-btn__trigger {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.014em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease;
+}
+
+.fg-split-btn__shell--sm .fg-split-btn__primary {
+  padding: 0 14px 0 16px;
+}
+
+.fg-split-btn__shell--md .fg-split-btn__primary {
+  padding: 0 16px 0 20px;
+}
+
+.fg-split-btn__shell--lg .fg-split-btn__primary {
+  padding: 0 20px 0 26px;
+  font-weight: 600;
+}
+
+.fg-split-btn__shell--sm .fg-split-btn__trigger {
+  width: 32px;
+}
+
+.fg-split-btn__shell--md .fg-split-btn__trigger {
+  width: 40px;
+}
+
+.fg-split-btn__shell--lg .fg-split-btn__trigger {
+  width: 48px;
+}
+
+.fg-split-btn__primary:hover:not(:disabled),
+.fg-split-btn__trigger:hover:not(:disabled),
+.fg-split-btn__trigger[aria-expanded='true']:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.fg-split-btn__primary:active:not(:disabled),
+.fg-split-btn__trigger:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.fg-split-btn__primary:focus-visible,
+.fg-split-btn__trigger:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: -3px;
+}
+
+.fg-split-btn__primary:disabled,
+.fg-split-btn__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fg-split-btn__chevron {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fg-split-btn__trigger[aria-expanded='true'] .fg-split-btn__chevron {
+  transform: rotate(180deg);
+}
+
+.fg-split-btn__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 950;
+  min-width: 200px;
+  animation: fg-split-menu-in 180ms cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+.fg-split-btn__menu--start {
+  left: 0;
+}
+
+.fg-split-btn__menu--end {
+  right: 0;
+}
+
+.fg-split-btn__menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fg-split-btn__item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.fg-split-btn__item:hover:not(:disabled),
+.fg-split-btn__item:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+.fg-split-btn__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fg-split-btn__item--danger {
+  color: #fca5a5;
+}
+
+.fg-split-btn__item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fg-split-btn__item-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.fg-split-btn__item-desc {
+  font-size: 12px;
+  opacity: 0.72;
+  line-height: 1.25;
+}
+
+@keyframes fg-split-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-split-btn__chevron,
+  .fg-split-btn__menu {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,54 @@
+.fg-checkbox__box {
+  flex-shrink: 0;
+  margin-top: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  transition:
+    border-color 160ms ease,
+    box-shadow 180ms ease,
+    transform 150ms cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.fg-choice-wrap--sm .fg-checkbox__box {
+  width: 18px;
+  height: 18px;
+}
+
+.fg-choice-wrap--md .fg-checkbox__box {
+  width: 22px;
+  height: 22px;
+}
+
+.fg-choice-wrap--lg .fg-checkbox__box {
+  width: 26px;
+  height: 26px;
+}
+
+.fg-checkbox__box .fg-surface__content {
+  align-items: center;
+  justify-content: center;
+}
+
+.fg-checkbox__box--active {
+  border-color: rgba(147, 197, 253, 0.85);
+  box-shadow:
+    inset 0 0 12px rgba(125, 211, 252, 0.28),
+    0 4px 12px -2px rgba(37, 99, 235, 0.42);
+}
+
+.fg-checkbox__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.fg-sr-input:focus-visible + .fg-checkbox__box {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-checkbox__box {
+    transition: none;
+  }
+}

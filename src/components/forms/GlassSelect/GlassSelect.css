@@ -1,0 +1,45 @@
+.fg-select .fg-surface__content {
+  padding-right: 10px;
+}
+
+.fg-select__list {
+  position: relative;
+}
+
+.fg-select__list:focus-visible {
+  outline: 1px solid #bfdbfe;
+  outline-offset: -1px;
+}
+
+.fg-select__chevron {
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+
+.fg-select__chevron--open {
+  transform: rotate(180deg);
+}
+
+.fg-select__opt-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fg-select__opt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fg-select__opt-desc {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-select__chevron {
+    transition: none;
+  }
+}

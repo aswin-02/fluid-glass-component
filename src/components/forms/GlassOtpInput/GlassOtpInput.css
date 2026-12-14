@@ -1,0 +1,70 @@
+.fg-otp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fg-otp__cell {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition:
+    border-color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.fg-otp--sm .fg-otp__cell {
+  width: 36px;
+  height: 40px;
+}
+
+.fg-otp--md .fg-otp__cell {
+  width: 44px;
+  height: 48px;
+}
+
+.fg-otp--lg .fg-otp__cell {
+  width: 52px;
+  height: 56px;
+}
+
+.fg-otp__cell:focus-within {
+  border-color: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.fg-otp__cell--filled {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.fg-otp__cell--invalid {
+  border-color: rgba(253, 164, 175, 0.78);
+}
+
+.fg-otp__input {
+  appearance: none;
+  border: 0;
+  outline: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.fg-otp--sm .fg-otp__input {
+  font-size: 15px;
+}
+
+.fg-otp--lg .fg-otp__input {
+  font-size: 21px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-otp__cell {
+    transition: none;
+  }
+}

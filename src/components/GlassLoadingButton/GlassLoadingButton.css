@@ -1,0 +1,23 @@
+.fg-loading-btn {
+  position: relative;
+}
+
+.fg-loading-btn__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+
+.fg-loading-btn__content--hidden {
+  visibility: hidden;
+}
+
+.fg-loading-btn__center-spinner {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}

@@ -1,0 +1,164 @@
+.fg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0 22px;
+  height: 44px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.014em;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+.fg-btn--sm {
+  height: 34px;
+  padding: 0 15px;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.fg-btn--md {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 15px;
+  gap: 8px;
+}
+
+.fg-btn--lg {
+  height: 54px;
+  padding: 0 28px;
+  font-size: 17px;
+  font-weight: 600;
+  gap: 10px;
+}
+
+.fg-btn--icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.fg-btn[data-hover-overlay='true']:not(:disabled):hover {
+  box-shadow:
+    0 16px 36px -8px rgba(0, 0, 0, 0.44),
+    0 4px 12px -2px rgba(0, 0, 0, 0.24);
+}
+
+.fg-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 3px;
+}
+
+.fg-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.fg-btn .fg-surface__content {
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.fg-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fg-btn__spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-top-color: #ffffff;
+  animation: fg-spin 0.72s linear infinite;
+}
+
+@keyframes fg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The portal escapes clipped cards and the button's spring transform. */
+.fg-wave {
+  contain: layout style;
+  position: fixed;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+.fg-wave__band {
+  position: absolute;
+  box-sizing: border-box;
+  opacity: 0;
+  /* A soft crest and a darker trough catch light on opposite sides. */
+  box-shadow:
+    inset 0 2px 4px -1px rgb(255 255 255 / 14%),
+    inset 0 -3px 6px -2px rgb(0 20 44 / 42%),
+    inset 0 0 7px 1px rgb(0 20 44 / 14%);
+  animation:
+    fg-wave-travel 1150ms linear both,
+    fg-wave-fade 1000ms linear both;
+}
+
+/* Cut out the center before enabling any background filtering. */
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .fg-wave__crest {
+    padding: 11px;
+    -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    mask-composite: exclude;
+    -webkit-backdrop-filter: blur(0.8px) saturate(1.08);
+    backdrop-filter: blur(0.8px) saturate(1.08);
+    backdrop-filter: var(--wave-filter);
+  }
+}
+
+/* The weaker trailing crest dissipates closer to the source. */
+.fg-wave__band:last-child {
+  animation-delay: 230ms;
+  animation-duration: 1090ms;
+  animation-name: fg-wave-travel, fg-wave-echo-fade;
+  box-shadow:
+    inset 0 -2px 5px -1px rgb(255 255 255 / 55%),
+    inset 0 2px 5px -1px rgb(0 20 44 / 10%),
+    inset 0 0 7px 1px rgb(192 228 255 / 18%);
+}
+
+@keyframes fg-wave-travel {
+  from { transform: scale(var(--wave-x), var(--wave-y)); }
+  to { transform: scale(1); }
+}
+
+/* Fade throughout the outward motion, disappearing before travel ends. */
+@keyframes fg-wave-fade {
+  0%, 95%, 100% { opacity: 0; }
+  6% { opacity: .86; }
+  30% { opacity: .54; }
+  55% { opacity: .26; }
+  78% { opacity: .07; }
+}
+
+@keyframes fg-wave-echo-fade {
+  0%, 93%, 100% { opacity: 0; }
+  8% { opacity: .56; }
+  32% { opacity: .34; }
+  55% { opacity: .16; }
+  76% { opacity: .04; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-wave { display: none; }
+}

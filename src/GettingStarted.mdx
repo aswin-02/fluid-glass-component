@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction/Getting started" />
+
+# Fluid Glass
+
+Start with **Components / FluidGlassButton** to try sizes, variants and interaction states.
+Use the backdrop toolbar to see how the same glass looks over different scenes.
+
+## Install a local build
+
+Run `pnpm pack` in the library. In a React 19 application with React DOM installed, run
+`pnpm add /path/to/fluid-glass-component-0.1.0.tgz`. Import the stylesheet once in your app.
+
+```tsx
+import { FluidGlassButton, GlassPanel } from 'fluid-glass-component';
+import 'fluid-glass-component/style.css';
+
+export function Welcome() {
+  return (
+    <GlassPanel header="Welcome">
+      <FluidGlassButton mode="css" variant="dark" rippleEnabled>
+        Continue
+      </FluidGlassButton>
+    </GlassPanel>
+  );
+}
+```
+
+## Choose a backdrop
+
+Use CSS mode for ordinary page content. For refraction, display an image behind the
+controls and pass its URL to `GlassProvider` as `backdropSrc`. Match the image sizing
+with `objectFit="cover"` or `"fill"`. The WebGL renderer samples that texture.
+
+Explore **Foundations / Overview** to compose your own panels and controls.
+Give icon-only buttons an accessible name and check text contrast against each backdrop.
