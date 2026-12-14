@@ -7,7 +7,7 @@ React 19 controls and layout primitives for translucent interfaces. Use CSS for 
 
 [View fluid-glass-component on npm](https://www.npmjs.com/package/fluid-glass-component)
 
-![A scrolling backdrop refracts through a stationary GlassSurface](docs/assets/glass-surface-refraction.gif)
+![A scrolling backdrop refracts through a stationary GlassSurface](https://raw.githubusercontent.com/aswin-02/fluid-glass-component/main/docs/assets/glass-surface-refraction.gif)
 
 GlassSurface refracts the backdrop as it scrolls behind the glass.
 
